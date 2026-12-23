@@ -1,0 +1,1085 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit 08 · Dual DJ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#303337,#0b0c0e 78%);color:#eee;font:14px Arial,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(1100px,96vw);background:linear-gradient(115deg,#272a2e,#17191c);border:1px solid #494c50;border-radius:24px;padding:26px 3%;box-shadow:0 30px 70px #0009,inset 0 2px #ffffff12}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #ffffff1c;padding-bottom:18px}strong{font:bold italic 26px Arial;letter-spacing:-1px}em{color:#ff6939}small,b{font:bold 11px monospace;letter-spacing:1.6px;color:#acb1b6}section{display:grid;grid-template-columns:46% 51%;gap:3%;align-items:center;margin:22px 0}
+button,label{background:#34373b;color:white;border:1px solid #ffffff21;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer;box-shadow:0 3px 4px #0006}button:hover,label:hover{filter:brightness(1.2)}
+.disc{width:min(100%,49vh);margin:auto;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;background:repeating-radial-gradient(circle,transparent 0 2px,#ffffff10 2px 3px),conic-gradient(#101114,#414346 12%,#090a0c 24%,#131416 45%,#393a3c 61%,#08090b 75%,#101114);border:9px solid #121316;box-shadow:0 0 0 2px #65666a,0 0 0 7px #101113,0 12px 22px #000a;position:relative}
+.disc:before{content:'';position:absolute;inset:1%;border:4px dotted #999;border-radius:50%}
+.vinyl{width:100%;height:100%;display:grid;place-items:center;position:relative}.vinyl:before{content:'';position:absolute;top:5%;height:12%;width:4px;background:white}
+.logo{width:35%;aspect-ratio:1;background:#ff6735;border-radius:50%;color:#18191b;display:grid;place-items:center;font:bold italic clamp(14px,2vw,28px) Arial;box-shadow:0 0 0 10px #111}i{width:14px;height:14px;background:silver;border:4px solid #333;border-radius:50%}
+article{background:#0b1012;border-radius:12px;padding:16px;color:#78f4d1;box-shadow:inset 0 2px 5px black;font:16px monospace}.title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}canvas{width:100%;height:65px;cursor:pointer;display:block;margin-top:8px}
+#pads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}#pads button{height:clamp(72px,12vh,115px);padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#111;font:bold 14px Arial;background:linear-gradient(#ffffff30,#0001),var(--c);border:2px solid #ffffff40;box-shadow:0 4px #08090a,inset 0 -4px #0002}
+#pads .hit{filter:brightness(1.5);transform:translateY(3px);box-shadow:0 0 20px var(--c)}kbd{opacity:.65}input{accent-color:#ff6837;min-width:0;width:100%}.speedRow{margin:20px 0}output{white-space:nowrap;font:14px monospace}footer{border-top:1px solid #ffffff1c;padding-top:18px}.play{background:#ff6735;width:115px;color:#111}footer input{max-width:180px}
+@media(max-width:740px){section{grid-template-columns:100%;gap:24px}.disc{width:65vw}small{display:none}footer{flex-wrap:wrap}#pads button{padding:7px;font-size:12px}}
+.fx{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}.fx button{padding:12px;font-size:13px}.fx button span{color:#aaa;margin-left:9px}.fx button[aria-pressed=true]{border-color:#78f4d1;color:#78f4d1}.fx button[aria-pressed=true] span{color:inherit}.note{text-align:center;font-size:12px;color:#bcc3ca;margin-top:8px}
+.fx button:disabled{opacity:.55;cursor:default}.note{color:#78f4d1}
+main{width:min(1400px,98vw);padding:16px 2%}header{padding-bottom:12px}
+section{grid-template-columns:minmax(0,1fr) 22% minmax(0,1fr);gap:2%;margin:14px 0 0;align-items:start}
+.channel{--tone:#ff784a;min-width:0}#B{--tone:#65dfd2}
+.channel input{accent-color:var(--tone)}.channel .play,.channel .logo{background:var(--tone)}
+.channel .disc{width:min(82%,33vh);margin:14px auto 21px}
+.channel .logo{font-size:clamp(12px,1.25vw,20px)}
+.channel .logo b{font-size:9px}
+.channel strong{color:var(--tone);font-size:18px}
+article{margin-top:10px;padding:10px 14px;font-size:14px;color:var(--tone)}
+canvas{height:42px;margin-top:4px}.speedRow{margin:10px 0 16px;gap:7px}
+label,button{padding:9px 13px;font-size:13px}
+.fx{margin:0;gap:6px}.fx button{padding:9px;font-size:12px}.fx button span{margin-left:4px}
+.transport{justify-content:center;margin-top:12px}
+aside{align-self:center;padding:20px 5%;background:#111416;border:1px solid #ffffff15;border-radius:16px}
+#pads{grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 28px}
+#pads button{height:clamp(45px,7.2vh,67px);font-size:12px;padding:6px 8px}
+#cross{margin:14px 0 8px;accent-color:#eee}#center{padding:5px 9px;font-size:11px}
+header input{max-width:140px}.row b{white-space:nowrap}
+@media(max-width:940px){section{grid-template-columns:49% 49%;gap:0 2%}aside{grid-row:2;grid-column:1/-1;margin-top:16px;padding:14px}#pads{grid-template-columns:repeat(4,1fr);width:82%;margin:14px auto 16px}.channel .disc{width:min(76%,30vh)}}
+@media(max-width:630px){section{display:flex;flex-direction:column;gap:20px}.channel,aside{width:100%}aside{order:3}header input{max-width:75px}header strong{font-size:20px}}
+
+.scratch{touch-action:none;user-select:none;white-space:nowrap}
+.scratch[aria-pressed=true]{background:var(--tone);color:#101214;box-shadow:0 0 14px color-mix(in srgb,var(--tone) 40%,transparent)}
+.armed .disc{outline:2px solid var(--tone);outline-offset:5px;cursor:grab}
+.rubbing .disc{cursor:grabbing}
+@media(max-width:1050px){.transport{gap:5px}.transport button{padding:9px;width:auto}}
+.platter{display:flex;align-items:stretch;gap:14px;margin:14px 0 21px}
+#B .platter{flex-direction:row-reverse}
+.channel .platter .disc{width:min(33vh,calc(100% - 72px));margin:auto;align-self:center}
+.strip{width:46px;padding:9px 0;background:#101215;border:1px solid #3a3e42;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.strip input{writing-mode:vertical-lr;direction:rtl;flex:1;height:0;min-height:70px;width:30px;margin:0;cursor:ns-resize;touch-action:none}
+.strip output{color:var(--tone);font:bold 12px monospace}
+
+.monitor{padding:8px 2px;width:44px;font-size:11px;touch-action:manipulation}
+.monitor[aria-pressed=true]{background:#ffb34b;color:#111}
+#outputs{position:relative}summary{cursor:pointer;font-weight:bold;color:#78f4d1}
+#routing{position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:9;width:min(370px,88vw);background:#202327;border:1px solid #65686c;padding:18px;border-radius:14px;box-shadow:0 15px 45px #000b;line-height:1.6}
+#routing select{display:block;width:100%;margin:4px 0 12px;padding:8px;background:#111;color:white;border:1px solid #555;border-radius:6px}
+#routing button{margin-top:9px}#routeInfo{font-size:12px;color:#ffcc83;display:block;margin-top:10px}
+header{flex-wrap:wrap}
+@media(max-width:700px){#outputs{order:3;width:100%;text-align:center}}
+
+.bank{display:flex;gap:3px;flex:none}
+#B .bank{flex-direction:row-reverse}
+.bank .strip{width:38px;gap:6px}
+.bank .strip:first-child{width:46px}
+.bank .strip b{font-size:11px;letter-spacing:0}
+.bank .strip output{font-size:11px}
+.bank .toggle{width:34px;padding:8px 0;font: bold 11px Arial}
+.toggle[aria-pressed=true]{background:var(--tone);color:#111}
+.channel .platter .disc{width:min(33vh,calc(100% - 197px))}
+@media(max-width:745px),(min-width:941px) and (max-width:1080px){
+ .platter,#B .platter{flex-direction:column-reverse;align-items:center}
+ .channel .platter .disc{width:min(29vh,85%)}
+ .bank{width:100%;margin-top:4px}
+ .bank .strip{flex:1;height:166px}
+}
+#language{background:#181b1f;color:#eee;border:1px solid #56595f;border-radius:7px;padding:7px;font-weight:bold;cursor:pointer}
+html[lang=en] .bank .strip b,html[lang=en] .monitor{font-size:9px}
+html[lang=en] .transport button{padding-inline:9px}
+html[lang=en] .fx button{padding-inline:6px}
+
+.remix{padding:8px 10px;background:#252330;border:1px solid #a096db;color:#d9cdff;white-space:nowrap;font-size:12px}
+.remix[aria-pressed=true]{background:#c4b3ff;color:#16112b}
+.channel>.row:first-child{gap:5px;flex-wrap:wrap}
+.channel>.row:first-child label{padding:9px;font-size:12px}
+
+#mixer{border-top:1px solid #ffffff25;margin-top:12px;padding-top:10px;text-align:center}
+#mash{width:100%;background:#c4b3ff;color:#1a1426;padding:9px}
+#mashInfo{font-size:12px;line-height:1.5;margin:6px 0;color:#bee6dd;white-space:pre-line}
+#mixer button:not(#mash){padding:6px 9px}
+#mixer .row{gap:4px;font-size:12px;margin-top:5px}
+#mixer input{margin:0;accent-color:#c4b3ff}
+#mixer [hidden]{display:none}
+#pads{margin-bottom:14px}
+#pads button{height:clamp(42px,6.3vh,64px)}
+.pitchRow{gap:7px;margin:-9px 0 15px}
+.pitchRow output,.speedRow output{width:49px;text-align:right;flex:none;font-size:13px}
+.pitchRow button{padding:7px 11px;white-space:nowrap;font-size:12px}
+.pitchRow input:disabled{opacity:.4}
+</style>
+<main><header><strong>◉ ORBIT <em>08</em></strong><select id=language aria-label="언어 / Language"><option value=ko>한국어</option><option value=en>English</option></select><details id=outputs><summary id=summary>🎧 모니터 출력 설정</summary>
+<div id=routing>
+관중 · 스피커<select id=house aria-label="관중 출력"></select>
+DJ · 헤드폰<select id=phones aria-label="DJ 출력"></select>
+<button id=devices>장치 목록 열기</button> <button id=apply>출력 적용</button>
+<span id=routeInfo role=status>서로 다른 출력 두 개를 선택하세요. 장치 이름 확인에 마이크 권한이 필요할 수 있습니다.</span>
+</div></details><div class=row><b>MASTER</b><input aria-label="볼륨" type=range id=vol value=50></div></header>
+<section>
+<div class=channel id=A></div>
+<aside>
+<div class=row><b>LAUNCHPAD</b><small>1 — 8</small></div><div id=pads></div>
+<div class=row><b>CROSSFADER</b><button id=center>중앙</button></div>
+<input type=range min=-100 max=100 value=0 id=cross aria-label="크로스페이더">
+<div class=row><b style="color:#ff784a">A</b><b>│</b><b style="color:#65dfd2">B</b></div>
+<div id=mixer>
+<button id=mash>AI 매시업</button>
+<div id=mashInfo role=status>A 보컬 + B 반주</div>
+<div id=adjust hidden>
+<input id=seek type=range min=0 max=1000 value=0 aria-label="Mashup position">
+<div class=row><button id=pauseMix>Ⅱ</button><span id=elapsed></span><button id=again>↺</button></div>
+<div class=row><button id=early>−</button><span id=timing></span><button id=late>+</button></div>
+<div class=row><button id=lower>−</button><span id=pitch></span><button id=higher>+</button></div>
+</div></div></aside>
+<div class=channel id=B></div>
+</section></main>
+<template id=layout><div class=row><strong class=name></strong><button class=remix aria-pressed="false">AI 리믹스</button><label>＋ 음악 불러오기<input hidden type=file accept="audio/*" class=file></label></div><article><div class=row><span class=title>Night Drive · 120 BPM</span><span class=time>00:00</span></div><canvas class=wave width=960 height=130></canvas></article>
+<div class="row speedRow"><b>SPEED</b><input type=range class=speed min=50 max=150 value=100><output class=rate>100%</output><button class=resetSpeed style="white-space:nowrap;padding:7px 11px;font-size:12px" title="속도 100%로 초기화">초기화</button></div>
+<div class="row pitchRow"><b>PITCH</b><input type=range class=pitch min=-12 max=12 step=1 value=0 disabled><output class=pitchValue>0 st</output><button class=resetPitch title="음정 초기화">초기화</button></div>
+<div class=platter>
+<div class=bank><div class=strip><b>VOL</b><input class=volume type=range min=0 max=100 value=100><output class=level>100%</output><button class=monitor aria-pressed="false" title="관중 출력 차단 · 헤드폰으로만 듣기">모니터</button></div>
+<div class=strip><b>에코</b><input class=echo type=range min=0 max=100 value=0><output class=echoLevel>0%</output><button class="toggle echoSwitch" aria-pressed="false">OFF</button></div>
+<div class=strip><b>코러스</b><input class=chorus type=range min=0 max=100 value=0><output class=chorusLevel>0%</output><button class="toggle chorusSwitch" aria-pressed="false">OFF</button></div>
+<div class=strip><b>리버브</b><input class=reverb type=range min=0 max=100 value=0><output class=reverbLevel>0%</output><button class="toggle reverbSwitch" aria-pressed="false">OFF</button></div></div>
+<div class=disc title="드래그해서 스크래치"><div class=vinyl><div class=logo>ORBIT<i></i><b style="color:#222">SIDE <span class=side></span></b></div></div></div>
+</div>
+<div class=fx><button class=remove aria-pressed="false">보컬 리무브 <span>OFF</span></button><button class=mr aria-pressed="false">MR 리무브 <span>OFF</span></button></div><div class=note role=status></div><div class="row transport"><button class=scratch aria-pressed="false" title="클릭 후 판을 드래그하거나 이 버튼에서 판까지 누른 채 이동">스크래치</button><button class=cue>CUE</button><button class=play>▶ 재생</button></div></template>
+<script>
+const $=id=>document.getElementById(id),ctx=new AudioContext({sampleRate:44100}),sr=ctx.sampleRate,master=ctx.createGain(),lim=ctx.createDynamicsCompressor()
+master.connect(lim).connect(ctx.destination);master.gain.value=.5
+$('vol').oninput=e=>master.gain.setTargetAtTime(e.target.value/100,ctx.currentTime,.01)
+const phonesBus=ctx.createMediaStreamDestination()
+const headphones=new Audio()
+headphones.srcObject=phonesBus.stream
+headphones.volume=.5
+const gates=[]
+let ready=false,revision=0
+const info=msg=>$('routeInfo').textContent=msg
+function suspendPhones(msg){
+ revision++
+ ready=false
+ headphones.pause()
+ for(const update of gates)update()
+ $('summary').textContent='🎧 모니터 출력 설정'
+ info(msg)
+}
+async function listOutputs(ask=false){
+ try{
+  const devices=navigator.mediaDevices
+  if(!ctx.setSinkId||!headphones.setSinkId||!devices)throw Error()
+  let list=await devices.enumerateDevices()
+  if(ask&&!list.some(x=>x.kind==='audiooutput'&&x.label)){
+   const stream=await devices.getUserMedia({audio:true})
+   stream.getTracks().forEach(t=>t.stop())
+   list=await devices.enumerateDevices()
+  }
+  const allowed=list.filter(x=>x.kind==='audiooutput'&&x.label&&x.deviceId&&!['default','communications'].includes(x.deviceId))
+  for(const select of [$('house'),$('phones')]){
+   const before=select.value
+   select.replaceChildren(new Option('장치 선택',''))
+   for(const dev of allowed)select.add(new Option(dev.label,dev.deviceId))
+   select.value=allowed.some(dev=>dev.deviceId===before)?before:''
+  }
+  if(!ready)info(allowed.length>=2?'관중과 DJ 출력을 각각 선택하고 적용하세요.':allowed.length?'별도의 헤드폰 출력을 연결하세요.':'장치 목록 열기를 누르세요. 이름 확인용 마이크 권한은 즉시 사용을 종료합니다.')
+ }catch{info('출력 목록을 확인할 수 없습니다. Edge 장치 권한을 확인하세요.')}
+}
+$('devices').onclick=()=>listOutputs(true)
+$('apply').onclick=async()=>{
+ const main=$('house').value,dj=$('phones').value
+ if(!main||!dj||main===dj){info('서로 다른 출력 두 개를 선택하세요.');return}
+ suspendPhones('연결 중…')
+ const id=revision
+ $('apply').disabled=true
+ try{
+  await ctx.resume()
+  await ctx.setSinkId(main)
+  await headphones.setSinkId(dj)
+  if(id!==revision||ctx.sinkId!==main||headphones.sinkId!==dj)return
+  await headphones.play()
+  if(id!==revision){headphones.pause();return}
+  ready=true
+  for(const update of gates)update()
+  $('summary').textContent='🎧 모니터 연결됨'
+  info('주황색 버튼이 켜진 덱은 DJ에게만 출력됩니다.')
+  $('outputs').open=false
+ }catch{suspendPhones('출력 연결 실패 · 모니터 덱은 계속 음소거됩니다.')}
+ finally{$('apply').disabled=false}
+}
+navigator.mediaDevices?.addEventListener('devicechange',()=>{
+ suspendPhones('장치 변경 · 출력을 다시 적용하세요.')
+ listOutputs()
+})
+headphones.onerror=()=>suspendPhones('헤드폰 연결을 확인하세요.')
+listOutputs()
+const names=['KICK','SNARE','HI-HAT','CLAP','BASS','CHORD','BELL','LASER'],colors=['ff7044','ff9460','ffcc62','ffe38c','57ddbf','6cd4ef','9c9aff','df98ef'],sin=x=>Math.sin(6.283185*x)
+function sample(k,f=110){
+ let buf=ctx.createBuffer(1,sr, sr),a=buf.getChannelData(0),last=0
+ for(let j=0;j<a.length;j++){
+ let t=j/sr,n=Math.random()*2-1,h=n-last;last=n
+ let s
+ switch(k){
+ case 0:s=sin(49*t+3*(1-Math.exp(-55*t)))*Math.exp(-9*t);break
+ case 1:s=(.55*n+.35*sin(184*t))*Math.exp(-16*t);break
+ case 2:s=h*.32*Math.exp(-48*t);break
+ case 3:s=h*.35*Math.exp(-20*(t<.036?t%.012:t-.036));break
+ case 4:s=(.7*sin(f*t/2)+.23*sin(f*t))*Math.exp(-5*t);break
+ case 5:s=.28*(sin(f*t*2)+sin(f*t*2.3784)+sin(f*t*3))*Math.exp(-4*t);break
+ case 6:s=.5*sin(880*t+.35*sin(1760*t))*Math.exp(-5*t);break
+ case 7:s=.55*sin(90*t+82*(1-Math.exp(-12*t)))*Math.exp(-7*t)
+ }
+ a[j]=s*Math.min(1,t*1000,(1-t)*100)
+ }return buf
+}
+const kit=names.map((_,k)=>sample(k))
+function hit(k){ctx.resume();let src=ctx.createBufferSource();src.buffer=kit[k];src.connect(master);src.start();let el=$('pads').children[k];el.classList.add('hit');clearTimeout(el.timer);el.timer=setTimeout(()=>el.classList.remove('hit'),140)}
+names.forEach((name,k)=>{let el=document.createElement('button');el.style.setProperty('--c','#'+colors[k]);el.innerHTML='<kbd>0'+(k+1)+'</kbd>'+name;el.onpointerdown=()=>hit(k);el.onclick=e=>{if(!e.detail)hit(k)};$('pads').append(el)})
+const online=location.protocol==='http:'
+if(online)setInterval(()=>fetch('ping').catch(()=>{}),30000)
+
+
+// Render offline so beat analysis and sample processing never block deck controls.
+function remixWorker(){
+ self.onmessage=({data:{audio,vocals,sounds,sr,demo}})=>{
+  const n=audio[0].length,hop=220,count=Math.ceil(n/hop)
+  const onset=new Float32Array(count)
+  let prev=0,low=0,total=0
+  for(let k=0;k<count;k++){
+   let energy=0
+   for(let i=k*hop;i<Math.min(n,(k+1)*hop);i+=4){
+    const x=audio[0][i]-(vocals?vocals[0][i]:0)
+    low+=.08*(x-low)
+    energy+=x*x+4*low*low
+    total+=audio[0][i]**2
+   }
+   onset[k]=Math.max(0,Math.sqrt(energy)-prev)
+   prev=Math.sqrt(energy)
+  }
+  let best=-1,period=.5*sr/hop
+  for(let lag=72;lag<=140;lag++){
+   let score=0
+   for(let k=lag*2;k<count;k++)score+=onset[k]*(onset[k-lag]+.4*onset[k-lag*2])
+   score*=1-.0015*Math.abs(lag-100)
+   if(score>best){best=score;period=lag}
+  }
+  // Refine tempo over longer intervals to limit drift on long tracks.
+  const bpm0=60*sr/(hop*period)
+  let bpm=120
+  best=0
+  if(!demo)for(let j=-24;j<=24;j++){
+   const test=(Math.round(bpm0*10)+j)/10,step=60*sr/(hop*test)
+   let score=0
+   for(const beats of [1,4,16,64]){
+    const lag=Math.round(step*beats)
+    for(let i=lag;i<count;i++)score+=onset[i]*onset[i-lag]
+   }
+   if(score>best){best=score;bpm=test}
+  }
+  const beat=sr*60/bpm,slots=new Float32Array(96)
+  for(let i=0;i<count;i++)slots[Math.round(i*hop/beat*96)%96]+=onset[i]
+  let phase=0
+  for(let i=1;i<96;i++)if(slots[i]>slots[phase])phase=i
+  const offset=demo?0:((phase+48)%96-48)/96*beat
+  const level=Math.min(.62,Math.sqrt(total*4/n)*2.4)
+  const rhythm=new Float32Array(n)
+  function add(k,t,g){
+   const a=sounds[k],start=Math.round(t)
+   for(let j=Math.max(0,-start);j<a.length&&j+start<n;j++)rhythm[j+start]+=a[j]*level*g
+  }
+  for(let b=0;offset+b*beat<n;b++){
+   const t=offset+b*beat,bar=b%32
+   let v=0
+   if(vocals)for(let i=Math.max(0,Math.round(t));i<Math.min(t+beat,n);i+=48)v+=vocals[0][i]**2
+   const space=v>beat*.00008?.68:1
+   if(bar<12||bar>=16&&bar<28)add(0,t,1)
+   if(b%2&&bar!==15)add(3,t,.68*space)
+   add(2,t+.5*beat,.64*space)
+   if(bar>=12&&bar<16||bar>=28){
+    const steps=bar%4===3?8:4
+    for(let j=0;j<steps;j++)add(1,t+j*beat/steps,(.12+.27*j/steps)*space)
+   }else if(b%4===3)add(2,t+.75*beat,.48*space)
+  }
+  for(let ch=0;ch<audio.length;ch++){
+   const a=audio[ch],v=vocals?.[ch],delay=Math.round(beat*.75)
+   let duck=1,bass=0
+   for(let i=0;i<n;i++){
+    const t=(i-offset)/beat+32,bar=t%32,f=t%1
+    const build=(bar>=12&&bar<16)||bar>=28
+    const target=build?.7-.11*(bar%4):.87-.36*Math.exp(-8*f)
+    duck+=.004*(target-duck)
+    const vocal=v?v[i]:0,x=a[i]-vocal
+    bass+=.018*(x-bass)
+    const tail=build&&i>=delay?.15*Math.sin(Math.PI*(bar%4)/4)*a[i-delay]:0
+    const mix=vocal+duck*(x+.14*bass)+rhythm[i]+tail
+    a[i]=mix/(1+.13*Math.abs(mix))
+   }
+  }
+  self.postMessage({audio,bpm},audio.map(a=>a.buffer))
+ }
+}
+const remixURL=URL.createObjectURL(new Blob(['('+remixWorker.toString()+')()'],{type:'text/javascript'}))
+let mixState=null,mashJob=null,mashVersion=0,mashMessage='idle',pitchFix=0,nudge=0
+
+// Resample overlapping grains on a fixed output clock. Both channels share
+// the same waveform match so the stereo image stays aligned.
+function registerPitch(){
+ class Pitch extends AudioWorkletProcessor{
+  static get parameterDescriptors(){return [{name:'steps',defaultValue:0,minValue:-12,maxValue:12,automationRate:'k-rate'}]}
+  constructor(){
+   super()
+   this.ring=[new Float32Array(8192),new Float32Array(8192)]
+   this.write=0;this.phase=0;this.a=0;this.b=0;this.blend=0
+  }
+  align(){
+   const x=this.ring[0],ref=this.a|0,base=this.write-2700
+   let best=-Infinity,offset=0
+   // Match the overlapping waveform near the target time.
+   for(let d=-384;d<=384;d+=2){
+    let cross=0,energy=1e-8
+    for(let j=0;j<384;j+=8){
+     const y=x[(base+d+j)&8191]
+     cross+=x[(ref+j)&8191]*y
+     energy+=y*y
+    }
+    const score=cross/Math.sqrt(energy)*(1-Math.abs(d)*.00015)
+    if(score>best){best=score;offset=d}
+   }
+   return base+offset
+  }
+  process(inputs,outputs,params){
+   const src=inputs[0],out=outputs[0],steps=params.steps[0]
+   const ratio=2**(steps/12)
+   for(let i=0;i<out[0].length;i++){
+    const w=this.write&8191
+    this.ring[0][w]=src[0]?.[i]??0
+    this.ring[1][w]=src[1]?.[i]??this.ring[0][w]
+    if(steps===0&&this.blend===0){
+     for(let c=0;c<2;c++)out[c][i]=this.ring[c][w]
+     this.phase=0;this.write++;continue
+    }
+    if(this.phase===0){
+     this.a=this.blend===0?this.write-2700:this.b
+     this.b=this.align()
+    }
+    this.blend=Math.max(0,Math.min(1,this.blend+(steps===0?-1:1)/256))
+    const f=.5-.5*Math.cos(Math.PI*this.phase/1024)
+    const a=Math.floor(this.a),b=Math.floor(this.b)
+    for(let c=0;c<2;c++){
+     const x=this.ring[c]
+     const l=x[a&8191]+(x[(a+1)&8191]-x[a&8191])*(this.a-a)
+     const r=x[b&8191]+(x[(b+1)&8191]-x[b&8191])*(this.b-b)
+     out[c][i]=x[w]+this.blend*(l+(r-l)*f-x[w])
+    }
+    this.a+=ratio;this.b+=ratio;this.write++
+    this.phase=(this.phase+1)&1023
+   }
+   return true
+  }
+ }
+ registerProcessor('orbit-pitch',Pitch)
+}
+const pitchURL=URL.createObjectURL(new Blob(['('+registerPitch.toString()+')()'],{type:'text/javascript'}))
+const pitchReady=ctx.audioWorklet?ctx.audioWorklet.addModule(pitchURL):Promise.reject(Error('AudioWorklet'))
+function makeDeck(side){
+ const panel=document.getElementById(side)
+ panel.append(document.getElementById('layout').content.cloneNode(true))
+ const $=key=>panel.querySelector('.'+key)
+ $('name').textContent='DECK '+side
+ $('side').textContent=side
+ $('speed').setAttribute('aria-label',side+' 속도')
+ if(side==='B')$('title').textContent='After Hours · 120 BPM'
+ const channel=ctx.createGain()
+ const volume=ctx.createGain()
+ const input=ctx.createGain(),houseGate=ctx.createGain(),cueGate=ctx.createGain()
+ input.connect(volume)
+ // Parallel sends feed this deck's volume before the house/headphone switch.
+ const echo=ctx.createDelay(1),feedback=ctx.createGain(),tone=ctx.createBiquadFilter()
+ echo.delayTime.value=.375
+ feedback.gain.value=.38
+ tone.type='lowpass'
+ tone.frequency.value=4700
+ echo.connect(tone).connect(feedback).connect(echo)
+ const chorus=ctx.createDelay(.05),lfo=ctx.createOscillator(),depth=ctx.createGain()
+ chorus.delayTime.value=.019
+ lfo.frequency.value=.82
+ depth.gain.value=.004
+ lfo.connect(depth).connect(chorus.delayTime)
+ lfo.start()
+ function effect(key,label,processor,scale){
+  const slider=$(key),button=$(key+'Switch'),level=$(key+'Level')
+  const send=ctx.createGain(),amount=ctx.createGain()
+  send.gain.value=amount.gain.value=0
+  input.connect(send).connect(processor).connect(amount).connect(volume)
+  let previous=35
+  slider.setAttribute('aria-label',side+' '+label+' 강도')
+  button.setAttribute('aria-label',side+' '+label)
+  function set(value){
+   if(value)previous=value
+   slider.value=value
+   level.value=value+'%'
+   button.textContent=value?'ON':'OFF'
+   button.setAttribute('aria-pressed',String(value>0))
+   const t=ctx.currentTime
+   send.gain.setTargetAtTime(value?1:0,t,.008)
+   amount.gain.setTargetAtTime(scale*value/100,t,.008)
+  }
+  slider.oninput=()=>set(slider.valueAsNumber)
+  button.onclick=()=>set(slider.valueAsNumber?0:previous)
+ }
+ effect('echo','에코',echo,.72)
+ effect('chorus','코러스',chorus,.65)
+ const reverb=ctx.createConvolver()
+ const impulse=ctx.createBuffer(2,Math.round(sr*2.2),sr)
+ for(let ch=0;ch<2;ch++){
+  const samples=impulse.getChannelData(ch)
+  let low=0
+  for(let i=Math.round(sr*.018);i<samples.length;i++){
+   const t=i/sr-.018
+   low+=.48*(Math.random()*2-1-low)
+   samples[i]=low*Math.min(1,t/.012)*Math.exp(-3.25*t)
+  }
+ }
+ reverb.buffer=impulse
+ effect('reverb','리버브',reverb,.85)
+ volume.connect(houseGate).connect(channel).connect(master)
+ volume.connect(cueGate).connect(phonesBus)
+ let monitoring=false
+ const monitor=$('monitor')
+ function route(){
+  houseGate.gain.value=monitoring?0:1
+  cueGate.gain.value=monitoring&&ready?1:0
+  monitor.setAttribute('aria-pressed',String(monitoring))
+  monitor.textContent=monitoring?(ready?'DJ만':'무음'):'모니터'
+  monitor.title=monitoring?'클릭하면 관중 출력으로 복귀':'관중 출력 차단 · DJ만 듣기'
+ }
+ gates.push(route)
+ route()
+ monitor.onclick=()=>{
+  monitoring=!monitoring
+  route()
+  if(monitoring&&!ready){
+   document.getElementById('outputs').open=true
+   info('이 덱의 관중 출력은 꺼졌습니다. DJ 출력을 연결하세요.')
+  }
+ }
+ $('volume').setAttribute('aria-label','덱 '+side+' 볼륨')
+ $('volume').oninput=e=>{
+  volume.gain.setTargetAtTime(e.target.valueAsNumber/100,ctx.currentTime,.01)
+  $('level').value=e.target.value+'%'
+ }
+ let track=ctx.createBuffer(1,sr*8,sr)
+function mix(buf,start,g){let a=track.getChannelData(0),v=buf.getChannelData(0);for(let j=0;j<v.length;j++)a[(Math.round(start*sr)+j)%a.length]+=v[j]*g}
+for(let j=0;j<16;j++){
+ let t=j/2,f=[110,87.307,130.81,98][j>>2]
+ if(side==='B'){
+  mix(kit[2],t+.125,.36)
+  if(j%2)mix(kit[1],t,.55)
+  mix(sample(5,f*2),t+.25,.32)
+  if(j%4===2)mix(kit[6],t,.28)
+  continue
+ }
+ mix(kit[0],t,.65);mix(kit[2],t+.25,.5);if(j%2)mix(kit[3],t,.52)
+ mix(sample(4,f),t+.25,.48);if(j%4===0||j%4===3)mix(sample(5,f),t+.125,.38)
+}
+let pos=0,playing=false,drag=false,speed=1,angle=0,source,anchor=0
+
+let remixOn=false,rendered=null,worker=null,tempo=0,demo=true
+const remix=$('remix')
+function activeTrack(){return remixOn&&rendered?rendered:track}
+function updateRemix(){
+ remix.setAttribute('aria-pressed',String(remixOn))
+ remix.textContent=!remixOn?'AI 리믹스':worker?'AI …':'AI · '+tempo+' BPM'
+}
+function renderRemix(){
+ worker?.terminate()
+ worker=new Worker(remixURL)
+ updateRemix()
+ function fail(){
+  worker?.terminate();worker=null
+  remixOn=false;rendered=null;stop();start();peaks();updateRemix()
+  $('note').textContent='리믹스 실패'
+ }
+ worker.onerror=fail
+ worker.onmessage=({data:{audio,bpm}})=>{
+  try{
+   const result=ctx.createBuffer(audio.length,track.length,sr)
+   audio.forEach((a,i)=>result.copyToChannel(a,i))
+   worker.terminate();worker=null
+   stop();rendered=result;tempo=bpm;start();peaks();updateRemix()
+  }catch{fail()}
+ }
+ const channels=b=>Array.from({length:Math.min(b.numberOfChannels,2)},(_,i)=>b.getChannelData(i))
+ try{worker.postMessage({audio:channels(track),vocals:voice?channels(voice):null,sr,demo,sounds:kit.slice(0,4).map(b=>b.getChannelData(0))})}catch{fail()}
+}
+remix.onclick=()=>{
+ ctx.resume()
+ stop()
+ remixOn=!remixOn
+ if(!remixOn){worker?.terminate();worker=null}
+ else{
+  if(mode==='mr')switchMode('')
+  if(!playing){playing=true;$('play').textContent='Ⅱ 정지'}
+ }
+ start();peaks();updateRemix()
+ if(remixOn&&!rendered)renderRemix()
+}
+function current(){return (pos+(source?(ctx.currentTime-anchor)*speed:0))%track.duration}
+function stop(){pos=current();if(voiceSource)voiceSource.stop();voiceSource=null;if(source)source.stop();source=null}
+function start(){if(!playing||drag)return;source=ctx.createBufferSource();source.buffer=activeTrack();source.loop=true;source.playbackRate.value=speed;source.connect(deck);anchor=ctx.currentTime;source.start(anchor,pos);syncVoice()}
+$('play').onclick=()=>{ctx.resume();stop();playing=!playing;start();$('play').textContent=playing?'Ⅱ 정지':'▶ 재생'}
+$('cue').onclick=()=>{stop();rotationOffset=0;pos=0;start()}
+$('speed').oninput=e=>{stop();speed=e.target.value/100;$('rate').value=e.target.value+'%';start()}
+$('resetSpeed').onclick=()=>{
+ if(speed===1)return
+ $('speed').value=100
+ $('speed').dispatchEvent(new Event('input'))
+}
+const d=$('disc'),w=$('wave'),g=w.getContext('2d')
+
+const scratch=$('scratch')
+let armed=false,held=null,finger=null,used=false,previous,lastSound=0,cursor=0
+function paintScratch(){
+ const on=armed||held!==null
+ scratch.setAttribute('aria-pressed',String(on))
+ panel.classList.toggle('armed',on)
+ panel.classList.toggle('rubbing',drag)
+}
+function inside(e){
+ const r=d.getBoundingClientRect()
+ return Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<=r.width/2
+}
+let jog=false,rotationOffset=0
+function touch(e){
+ if(drag)return
+ jog=!armed&&held===null
+ ctx.resume()
+ stop()
+ drag=true
+ finger=e.pointerId
+ cursor=Math.round(pos*sr)
+ lastSound=-100
+ previous=e
+ paintScratch()
+}
+function release(){
+ if(!drag)return
+ finger=null
+ drag=false
+ paintScratch()
+ start()
+}
+function rub(e){
+ if(!drag||finger!==e.pointerId)return
+ const dt=e.timeStamp-previous.timeStamp
+ if(!jog&&dt<13)return
+ const dx=e.clientX-previous.clientX,dy=e.clientY-previous.clientY
+ const distance=Math.hypot(dx,dy)
+ if(distance<(jog ? .01 : 1))return
+ let dir=Math.sign(Math.abs(dx)>Math.abs(dy)?dx:dy)
+ if(jog){
+  const rect=d.getBoundingClientRect()
+  const angle=p=>Math.atan2(p.clientY-rect.top-rect.height/2,p.clientX-rect.left-rect.width/2)
+  const delta=angle(e)-angle(previous)
+  const turn=Math.atan2(Math.sin(delta),Math.cos(delta))
+  previous=e
+  if(Math.abs(turn)<1e-6)return
+  dir=Math.sign(turn)
+  const next=pos+turn*180/Math.PI/200
+  pos=((next%track.duration)+track.duration)%track.duration
+  rotationOffset+=(next-pos)*200
+ }else previous=e
+ const rate=Math.min(4.5,.38+distance/Math.max(10,Math.min(dt,45))*1.45)
+ const n=track.length
+ cursor=jog?Math.floor(pos*sr):(cursor+dir*Math.round(distance*sr*.0025)%n+n)%n
+ if(e.timeStamp-lastSound<16)return
+ lastSound=e.timeStamp
+ // Read short overlapping grains in either direction without moving the playhead.
+ const grain=ctx.createBuffer(1,Math.ceil(sr*.055),sr)
+ const out=grain.getChannelData(0),audio=activeTrack().getChannelData(0),vox=voice?.getChannelData(0)
+ let noise=0
+ for(let i=0;i<out.length;i++){
+  const u=i/out.length
+  const j=(cursor+dir*Math.round(rate*i*(1.25-.38*u))%n+n)%n
+  const sample=mode==='mr'?vox[j]:mode==='remove'?audio[j]-vox[j]:audio[j]
+  const white=Math.random()-.5
+  noise+=Math.min(.85,.09+rate*.15)*(white-noise)
+  out[i]=Math.sin(Math.PI*u)**2*(sample*.65+noise*.32)
+ }
+ const node=ctx.createBufferSource()
+ node.buffer=grain
+ node.connect(input)
+ node.start()
+}
+scratch.onpointerdown=e=>{
+ if(held!==null||e.button!==0)return
+ ctx.resume()
+ held=e.pointerId
+ used=false
+ scratch.setPointerCapture(held)
+ paintScratch()
+}
+scratch.onpointermove=e=>{
+ if(held!==e.pointerId)return
+ if(!inside(e)){if(finger===held)release();return}
+ used=true
+ touch(e)
+ rub(e)
+}
+function endHold(e){
+ if(held!==e.pointerId)return
+ if(!used&&e.type==='pointerup')armed=!armed
+ if(finger===held||!armed)release()
+ held=null
+ paintScratch()
+}
+scratch.onpointerup=scratch.onpointercancel=scratch.onlostpointercapture=endHold
+scratch.onclick=e=>{if(!e.detail){armed=!armed;if(!armed)release();paintScratch()}}
+d.onpointerdown=e=>{
+ if(drag||e.button!==0)return
+ used=true
+ d.setPointerCapture(e.pointerId)
+ touch(e)
+}
+d.onpointermove=rub
+d.onlostpointercapture=d.onpointerup=d.onpointercancel=e=>{if(e.pointerId===finger)release()}
+window.addEventListener('blur',()=>{held=null;release();paintScratch()})
+w.onclick=e=>{stop();pos=e.offsetX/w.clientWidth*track.duration;start()}
+let bars=[]
+function peaks(){let a=activeTrack().getChannelData(0),step=a.length/160;for(let j=0;j<160;j++){let p=0;for(let k=Math.floor(j*step);k<(j+1)*step;k+=Math.max(1,Math.floor(step/1500)))p=Math.max(p,Math.abs(a[k]));bars[j]=Math.min(62,3+p*58)}}
+function frame(){let t=current(),x=t/track.duration*960;$('vinyl').style.transform='rotate('+(t*200+rotationOffset)+'deg)';$('time').textContent=[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');g.clearRect(0,0,960,130);bars.forEach((p,j)=>{g.fillStyle=j*6<x?'#ff7548':'#68daba';g.fillRect(j*6,65-p,4,p*2)});g.fillStyle='white';g.fillRect(x,0,3,130);requestAnimationFrame(frame)}
+
+
+const deck=ctx.createGain(),wet=ctx.createGain()
+const pitchBus=ctx.createGain(),direct=ctx.createGain()
+deck.connect(pitchBus);wet.connect(pitchBus);wet.gain.value=0
+pitchBus.connect(direct).connect(input)
+const pitchSlider=$('pitch')
+pitchSlider.setAttribute('aria-label',side+' 음정')
+function pitchLabel(){
+ const n=pitchSlider.valueAsNumber
+ $('pitchValue').value=(n>0?'+':'')+n+(document.documentElement.lang==='en'?' st':' 반음')
+}
+pitchLabel()
+pitchReady.then(()=>{
+ const node=new AudioWorkletNode(ctx,'orbit-pitch',{outputChannelCount:[2]})
+ const shifted=ctx.createGain()
+ shifted.gain.value=0
+ pitchBus.connect(node).connect(shifted).connect(input)
+ pitchSlider.disabled=false
+ pitchSlider.oninput=()=>{
+  const n=pitchSlider.valueAsNumber
+  node.parameters.get('steps').value=n
+  direct.gain.setTargetAtTime(n?0:1,ctx.currentTime,.004)
+  shifted.gain.setTargetAtTime(n?1:0,ctx.currentTime,.004)
+  pitchLabel()
+ }
+ $('resetPitch').onclick=()=>{pitchSlider.value=0;pitchSlider.oninput()}
+}).catch(()=>{$('pitchValue').value='N/A'})
+
+let voice=null,voiceSource=null,mode='',generation=0,request
+function syncVoice(){
+ if(!source||!voice)return
+ voiceSource=ctx.createBufferSource()
+ voiceSource.buffer=voice
+ voiceSource.loop=true
+ voiceSource.playbackRate.value=speed
+ voiceSource.connect(wet)
+ voiceSource.start(anchor,pos)
+}
+function switchMode(next){
+ mode=next
+ const t=ctx.currentTime
+ deck.gain.setTargetAtTime(mode==='mr'?0:1,t,.009)
+ wet.gain.setTargetAtTime(mode==='mr'?1:mode==='remove'?-1:0,t,.009)
+ for(const id of ['remove','mr']){
+  $(id).disabled=!voice
+  $(id).setAttribute('aria-pressed',String(mode===id))
+  $(id).querySelector('span').textContent=mode===id?'ON':'OFF'
+ }
+ if(voice)$('note').textContent='AI 분리 완료 · '+(mode==='mr'?'보컬':mode==='remove'?'반주':'원음')
+}
+const saved=document.createElement('div')
+saved.setAttribute('role','status')
+saved.style.cssText='font-size:12px;text-align:center;overflow-wrap:anywhere;margin-top:5px'
+$('note').after(saved)
+let exportsByKind=new Map()
+async function saveStem(kind){
+ const n=track.length
+ const pcm=new Float32Array(2*n)
+ for(let ch=0;ch<2;ch++){
+  const v=voice.getChannelData(ch)
+  const out=pcm.subarray(ch*n,(ch+1)*n)
+  if(kind==='voice')out.set(v)
+  else{
+   const original=track.getChannelData(ch%track.numberOfChannels)
+   for(let i=0;i<n;i++)out[i]=original[i]-v[i]
+  }
+ }
+ const r=await fetch(kind,{method:'POST',headers:{'X-Track':encodeURIComponent($('title').textContent)},body:pcm})
+ if(!r.ok)throw Error('save failed')
+ return r.text()
+}
+for(const id of ['remove','mr'])$(id).onclick=async()=>{
+ switchMode(mode===id?'':id)
+ if(!mode)return
+ const kind=mode==='remove'?'mr':'voice',jobs=exportsByKind
+ if(!jobs.has(kind)){
+  const job={message:kind+' 저장 중'}
+  jobs.set(kind,job)
+  const render=()=>{if(jobs===exportsByKind)saved.textContent=[...jobs.values()].map(x=>x.message).join(' · ')}
+  render()
+  try{job.message='저장 완료 '+kind+'/'+await saveStem(kind)}
+  catch{jobs.delete(kind);if(jobs===exportsByKind)saved.textContent=kind+' 저장 실패 · 다시 켜서 재시도하세요';return}
+  render()
+ }
+}
+switchMode('')
+$('note').textContent=online?'Demucs AI · 음악을 불러오면 자동 분리됩니다':'AI 분리는 DJ 실행.cmd로 열어주세요'
+async function analyze(){
+ const id=++generation
+ request?.abort()
+ request=new AbortController()
+ const startTime=Date.now()
+ const status=()=>{$('note').textContent='AI 분리 중 · '+Math.floor((Date.now()-startTime)/1000)+'초 경과 · 원음 재생 가능'}
+ $('note').textContent='저장된 분리 결과 확인 중'
+ let timer
+ try{
+  const n=track.length
+  if(n>67108864)throw Error('length')
+  const pcm=new Float32Array(n*2)
+  pcm.set(track.getChannelData(0))
+  pcm.set(track.getChannelData(track.numberOfChannels>1?1:0),n)
+  const opts={method:'POST',body:pcm,signal:request.signal}
+  let r=await fetch('lookup',opts)
+  if(id!==generation)return
+  const reused=r.status===200
+  if(r.status===204){
+   status()
+   timer=setInterval(()=>{if(id===generation)status()},1000)
+   r=await fetch('separate',opts)
+  }
+  if(!r.ok)throw Error('server')
+  const data=new Float32Array(await r.arrayBuffer())
+  if(id!==generation)return
+  if(data.length!==2*n)throw Error('length mismatch')
+  const stem=ctx.createBuffer(2,n,sr)
+  stem.copyToChannel(data.subarray(0,n),0)
+  stem.copyToChannel(data.subarray(n),1)
+  stop();voice=stem;switchMode('');start();if(remixOn)renderRemix();else rendered=null
+  if(reused)$('note').textContent='기존 분리 결과 불러옴 · 원음'
+ }catch(e){
+  if(id===generation)$('note').textContent=e.message==='length'?'25분 이하의 곡을 선택해 주세요':'AI 분리 실패 · DJ 실행.cmd를 다시 열어 주세요'
+ }finally{clearInterval(timer)}
+}
+let selection=0,analysis=null,stemKind=""
+$('file').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ const id=++selection
+ try{
+  const audio=await ctx.decodeAudioData(await file.arrayBuffer())
+  if(id!==selection)return
+  worker?.terminate();worker=null;rendered=null;remixOn=false;demo=false;updateRemix()
+  cancelMash()
+  analysis=null
+  stemKind=file.name.match(/-(mr|voice)\.wav$/i)?.[1].toLowerCase()||''
+  release();stop();rotationOffset=0;track=audio;voice=null;switchMode('');pos=0
+  exportsByKind=new Map();saved.textContent=''
+  $('title').textContent=file.name;peaks();start()
+  if(/-(mr|voice)\.wav$/i.test(file.name)){
+   generation++
+   request?.abort()
+   $('note').textContent='분리된 WAV · AI 분석 생략'
+  }else if(online)analysis=analyze()
+ }catch{alert(document.documentElement.lang==='en'?'Unable to read the audio file.':'오디오 파일을 읽지 못했습니다.')}
+}
+peaks();frame()
+
+ function park(){
+  playing=false
+  stop()
+  $('play').textContent='▶ 재생'
+ }
+ function parts(){
+  return {track,voice,analysis,stemKind,demo}
+ }
+ for(const key of ['remix','play','cue','remove','mr','resetSpeed','wave']){
+  $(key).addEventListener('click',()=>{if(mixState||mashJob)cancelMash()},true)
+ }
+ $('speed').addEventListener('input',()=>{if(mixState||mashJob)cancelMash()},true)
+ function interrupt(){if(mixState||mashJob)cancelMash()}
+ d.addEventListener('pointerdown',interrupt,true)
+ scratch.addEventListener('pointerdown',interrupt,true)
+ return {parts,park,pitchLabel,input,channel,play:$('play')}
+}
+const A=makeDeck('A'),B=makeDeck('B')
+
+const mixWords={
+ idle:['A 보컬 + B 반주','A vocals + B backing'],
+ load:['A에 보컬이 있는 곡, B에 반주용 곡을 불러오세요','Load a vocal song on A and a backing track on B'],
+ wait:['AI 음원 분리 대기 중','Waiting for AI stems'],
+ render:['박자 · 조성 분석 및 보컬 변환 중','Matching beats and vocal pitch'],
+ failed:['매시업 실패 · 분리 상태와 곡 길이를 확인하세요','Mashup failed · Check stems and track length'],
+ size:['두 곡 모두 1초 이상, 합계 18분 이하로 선택하세요','Use tracks of at least 1s each, 18 min total max'],
+ silent:['A에 보컬이 있는 음원을 선택하세요','Choose a track with vocals on A']
+}
+function mixUI(){
+ const en=document.documentElement.lang==='en'
+ const m=mixState
+ $('mash').textContent=mashJob?(en?'Cancel':'취소'):m?(en?'Exit mashup':'매시업 종료'):(en?'AI Mashup':'AI 매시업')
+ $('adjust').hidden=!m
+ if(!m){$('mashInfo').textContent=mixWords[mashMessage][+en];return}
+ const key=k=>k<0?'?':['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][k%12]+(k>=12?'m':'')
+ const [a,b,ka,kb,shift]=m.meta
+ const bpm=v=>v?Number(v.toFixed(1)):'?'
+ $('mashInfo').textContent='A '+bpm(a)+' '+key(ka)+' → B '+bpm(b)+' '+key(kb)+'\n'+(en?'Vocal speed ':'보컬 속도 ')+Math.round(m.meta[6]*100)+'%'
+ $('timing').textContent=(en?'Timing ':'타이밍 ')+(nudge>0?'+':'')+nudge+' ms'
+ $('pitch').textContent=(en?'Pitch ':'음정 ')+(shift>0?'+':'')+shift+(en?' st':' 반음')
+ $('pauseMix').textContent=m.running?'Ⅱ':'▶'
+}
+function mixPosition(){
+ const m=mixState
+ return m.running?Math.min(m.duration,m.pos+Math.max(0,ctx.currentTime-m.at)):m.pos
+}
+function silenceMix(){
+ const m=mixState
+ if(!m)return
+ m.pos=mixPosition()
+ m.running=false
+ for(const node of m.nodes)node.stop()
+ m.nodes=[]
+}
+function cancelMash(){
+ ++mashVersion
+ mashJob?.abort()
+ mashJob=null
+ silenceMix()
+ mixState=null
+ mashMessage='idle';pitchFix=0;nudge=0
+ mixUI()
+}
+function playMix(pos){
+ const m=mixState
+ silenceMix()
+ m.pos=Math.max(0,Math.min(pos,m.duration))
+ m.at=ctx.currentTime+.035
+ m.running=true
+ function schedule(buffer,output,delay){
+  const offset=m.pos-delay
+  if(offset>=buffer.duration)return
+  const node=ctx.createBufferSource()
+  node.buffer=buffer
+  node.connect(output)
+  node.start(m.at+Math.max(0,-offset),Math.max(0,offset))
+  m.nodes.push(node)
+ }
+ schedule(m.vocal,A.input,m.meta[5]+nudge/1000)
+ schedule(m.backing,B.input,0)
+ mixUI()
+}
+function mixClock(){
+ if(mixState){
+  const m=mixState,t=mixPosition()
+  if(m.running&&t>=m.duration){silenceMix();mixUI()}
+  $('seek').value=1000*t/m.duration
+  const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
+  $('elapsed').textContent=fmt(t)+' / '+fmt(m.duration)
+ }
+}
+setInterval(mixClock,100)
+function reference(track,out){
+ const a=track.getChannelData(0),b=track.getChannelData(track.numberOfChannels-1)
+ for(let i=0;i<out.length;i++){
+  const j=i*4
+  out[i]=(a[j]+a[j+1]+a[j+2]+a[j+3]+b[j]+b[j+1]+b[j+2]+b[j+3])*.125
+ }
+}
+async function buildMash(){
+ const version=++mashVersion
+ ctx.resume()
+ let a=A.parts(),b=B.parts()
+ if(a.demo||b.demo||a.stemKind==='mr'||b.stemKind==='voice'){
+  mashMessage='load';mixUI();return
+ }
+ const na=a.track.length,nb=b.track.length
+ if(Math.min(na,nb)<sr||na+nb>sr*1080){mashMessage='size';mixUI();return}
+ mashJob=new AbortController()
+ mashMessage='wait';mixUI()
+ try{
+  await Promise.all([a.analysis,b.analysis])
+  if(version!==mashVersion)return
+  a=A.parts();b=B.parts()
+  const voice=a.stemKind==='voice'?a.track:a.voice
+  if(!voice||(!b.voice&&b.stemKind!=='mr'))throw Error('stems')
+  let peak=0
+  const signal=voice.getChannelData(0)
+  for(let j=0;j<na;j+=16)peak=Math.max(peak,Math.abs(signal[j]))
+  if(peak<.001){mashMessage='silent';return}
+  mashMessage='render';mixUI()
+  const i=na>>2,j=nb>>2
+  const body=new ArrayBuffer(12+4*(i+j+na*2))
+  new Int32Array(body,0,3).set([na,nb,pitchFix])
+  reference(a.track,new Float32Array(body,12,i))
+  reference(b.track,new Float32Array(body,12+4*i,j))
+  const vocals=new Float32Array(body,12+4*(i+j))
+  for(let ch=0;ch<2;ch++)vocals.set(voice.getChannelData(ch%voice.numberOfChannels),ch*na)
+  const response=await fetch('mash',{method:'POST',body,signal:mashJob.signal})
+  if(!response.ok)throw Error('render')
+  const data=new Float32Array(await response.arrayBuffer())
+  if(version!==mashVersion)return
+  const meta=data.slice(0,7),vocal=ctx.createBuffer(2,(data.length-7)/2,sr)
+  const backing=mixState?.backing||ctx.createBuffer(2,nb,sr)
+  for(let ch=0;ch<2;ch++){
+   const out=vocal.getChannelData(ch)
+   for(let k=0;k<out.length;k++)out[k]=data[7+2*k+ch]
+   if(!mixState){
+    const dst=backing.getChannelData(ch),src=b.track.getChannelData(ch%b.track.numberOfChannels),v=b.voice?.getChannelData(ch)
+    if(v)for(let k=0;k<nb;k++)dst[k]=src[k]-v[k]
+    else dst.set(src)
+   }
+  }
+  const pos=mixState?mixPosition():0,run=mixState?.running??true
+  silenceMix();A.park();B.park()
+  if(!mixState){$('cross').value=0;crossfade()}
+  mixState={meta,vocal,backing,pos,at:0,running:false,nodes:[],duration:backing.duration}
+  if(run)playMix(pos)
+ }catch(err){
+  if(version===mashVersion){mashMessage='failed';console.error(err)}
+ }finally{
+  if(version===mashVersion){mashJob=null;mixUI()}
+ }
+}
+$('mash').onclick=()=>mixState||mashJob?cancelMash():buildMash()
+$('pauseMix').onclick=()=>{
+ if(mixState.running)silenceMix()
+ else playMix(mixState.pos>=mixState.duration?0:mixState.pos)
+ mixUI()
+}
+$('again').onclick=()=>playMix(0)
+$('seek').oninput=e=>{
+ const t=mixState.duration*e.target.value/1000
+ if(mixState.running)playMix(t);else mixState.pos=t
+}
+for(const [button,step] of [['early',-25],['late',25]])$(button).onclick=()=>{
+ nudge=Math.max(-5000,Math.min(5000,nudge+step))
+ if(mixState.running)playMix(mixPosition())
+ mixUI()
+}
+for(const [button,step] of [['lower',-1],['higher',1]])$(button).onclick=()=>{
+ if(mashJob)return
+ pitchFix=Math.max(-12,Math.min(12,pitchFix+step))
+ buildMash()
+}
+function crossfade(){
+ const x=Number($('cross').value)/100
+ A.channel.gain.setTargetAtTime(Math.sqrt((1-x)/2),ctx.currentTime,.012)
+ B.channel.gain.setTargetAtTime(Math.sqrt((1+x)/2),ctx.currentTime,.012)
+}
+$('cross').oninput=crossfade
+$('center').onclick=()=>{$('cross').value=0;crossfade()}
+crossfade()
+document.onkeydown=e=>{
+ if(e.repeat)return
+ if(e.code==='Space'){e.preventDefault();if(mixState){$('pauseMix').click();return}(e.shiftKey?B:A).play.click()}
+ else if(/^[1-8]$/.test(e.key))hit(+e.key-1)
+}
+
+const dictionary=new Map(`AI 리믹스|AI Remix
+리믹스 실패|Remix failed
+🎧 모니터 출력 설정|🎧 Monitor setup
+🎧 모니터 연결됨|🎧 Monitor connected
+관중 · 스피커|Audience · Speakers
+관중 출력|Audience output
+DJ · 헤드폰|DJ · Headphones
+DJ 출력|DJ output
+장치 목록 열기|List devices
+출력 적용|Apply outputs
+장치 선택|Choose device
+서로 다른 출력 두 개를 선택하세요. 장치 이름 확인에 마이크 권한이 필요할 수 있습니다.|Choose two different outputs. Device names may require microphone permission.
+관중과 DJ 출력을 각각 선택하고 적용하세요.|Select audience and DJ outputs, then apply.
+별도의 헤드폰 출력을 연결하세요.|Connect a separate headphone output.
+장치 목록 열기를 누르세요. 이름 확인용 마이크 권한은 즉시 사용을 종료합니다.|Click List devices. Microphone access stops as soon as device names are available.
+출력 목록을 확인할 수 없습니다. Edge 장치 권한을 확인하세요.|Unable to list outputs. Check Edge device permissions.
+서로 다른 출력 두 개를 선택하세요.|Select two different outputs.
+연결 중…|Connecting…
+주황색 버튼이 켜진 덱은 DJ에게만 출력됩니다.|Only the DJ hears decks with an orange monitor button.
+출력 연결 실패 · 모니터 덱은 계속 음소거됩니다.|Connection failed · Monitored decks remain muted.
+장치 변경 · 출력을 다시 적용하세요.|Devices changed · Apply outputs again.
+헤드폰 연결을 확인하세요.|Check your headphone connection.
+이 덱의 관중 출력은 꺼졌습니다. DJ 출력을 연결하세요.|Audience output muted for this deck. Connect the DJ output.
+볼륨|Volume
+중앙|Center
+크로스페이더|Crossfader
+＋ 음악 불러오기|＋ Load track
+초기화|Reset
+속도 100%로 초기화|Reset speed to 100%
+음정 초기화|Reset pitch
+A 음정|A pitch
+B 음정|B pitch
+관중 출력 차단 · 헤드폰으로만 듣기|Mute audience output and listen in headphones
+클릭하면 관중 출력으로 복귀|Click to restore audience output
+모니터|Monitor
+DJ만|DJ only
+무음|Muted
+에코|Echo
+코러스|Chorus
+리버브|Reverb
+드래그해서 스크래치|Drag to scratch
+보컬 리무브|Remove vocals
+MR 리무브|Isolate vocals
+스크래치|Scratch
+클릭 후 판을 드래그하거나 이 버튼에서 판까지 누른 채 이동|Click and drag the record, or drag from this button onto the record
+▶ 재생|▶ Play
+Ⅱ 정지|Ⅱ Pause
+AI 분리 완료 · 보컬|Separated · Vocals
+AI 분리 완료 · 반주|Separated · Instrumental
+AI 분리 완료 · 원음|Separated · Original
+Demucs AI · 음악을 불러오면 자동 분리됩니다|Demucs AI · Load a track to separate vocals
+AI 분리는 DJ 실행.cmd로 열어주세요|Open DJ 실행.cmd for AI separation
+저장된 분리 결과 확인 중|Checking saved stems
+기존 분리 결과 불러옴 · 원음|Saved stems loaded · Original
+25분 이하의 곡을 선택해 주세요|Choose a track up to 25 minutes long
+AI 분리 실패 · DJ 실행.cmd를 다시 열어 주세요|Separation failed · Reopen DJ 실행.cmd
+분리된 WAV · AI 분석 생략|Separated WAV · Analysis skipped`.split('\n').map(line=>line.split('|')))
+for(const side of ['A','B']){
+ dictionary.set('덱 '+side+' 볼륨','Deck '+side+' volume')
+ dictionary.set(side+' 속도',side+' speed')
+ for(const k of ['에코','코러스','리버브']){
+  dictionary.set(side+' '+k,side+' '+dictionary.get(k))
+  dictionary.set(side+' '+k+' 강도',side+' '+dictionary.get(k)+' level')
+ }
+}
+function english(text){
+ if(dictionary.has(text))return dictionary.get(text)
+ return text.replace(/^AI 분리 중 · (\d+)초 경과 · 원음 재생 가능$/,'Separating · $1s · Original available')
+ .replace(/(^| · )저장 완료 (mr|voice)\//g,'$1Saved $2/')
+ .replace(/(mr|voice) 저장 중/g,'Saving $1')
+ .replace(' 저장 실패 · 다시 켜서 재시도하세요',' save failed · Toggle again to retry')
+}
+const originals=new WeakMap()
+function renderLanguage(){
+ const lang=$('language').value
+ document.documentElement.lang=lang
+ A.pitchLabel();B.pitchLabel()
+ mixUI()
+ const root=document.querySelector('main')
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ for(let node;node=walk.nextNode();){
+  if(node.parentElement.closest('#mixer,.title,#language,option:not([value=""])'))continue
+  if(!originals.has(node))originals.set(node,node.data)
+  const raw=originals.get(node)
+  const value=lang==='en'?raw.replace(raw.trim(),()=>english(raw.trim())):raw
+  if(node.data!==value)node.data=value
+ }
+ for(const el of root.querySelectorAll('[title],[aria-label]')){
+  for(const key of ['title','aria-label']){
+   const val=el.getAttribute(key)
+   if(!val)continue
+   const original=el.dataset[key==='title'?'tip':'aria']
+   const raw=original&&english(original)===val?original:val
+   el.dataset[key==='title'?'tip':'aria']=raw
+   const value=lang==='en'?english(raw):raw
+   if(value!==val)el.setAttribute(key,value)
+  }
+ }
+}
+$('language').value=document.cookie.split('; ').includes('orbit08_lang=en')?'en':'ko'
+$('language').onchange=()=>{
+ document.cookie='orbit08_lang='+$('language').value+'; Max-Age=31536000; Path=/; SameSite=Strict'
+ renderLanguage()
+}
+renderLanguage()
+const languageObserver=new MutationObserver(renderLanguage)
+for(const el of document.querySelectorAll('#routing,#summary,.channel button,.note,.channel [role=status]')){
+ languageObserver.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['title']})
+}
+</script></html>
+
+
